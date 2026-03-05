@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我们和好吧</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        .container {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .heart-icon {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+        .button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .accept-btn {
+            background: #ff4d4d;
+            color: white;
+            font-size: 20px;
+            padding: 15px 40px;
+        }
+        .reject-btn {
+            background: #666;
+            color: white;
+            position: relative;
+        }
+        .text-red {
+            color: #ff4d4d !important;
+        }
+        .final-page {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainPage">
+        <img src="img/1.jpg" alt="爱心" class="heart-icon" id="heartIcon">
+        <h2>可以跟我和好吗？</h2>
+        <div class="button-group">
+            <button class="button accept-btn" onclick="handleResponse(true)">❤️和好❤️</button>
+            <button class="button reject-btn" onclick="handleResponse(false)" id="rejectBtn">不要</button>
+        </div>
+    </div>
+
+    <div class="container final-page" id="finalPage">
+        <img src="img/6.jpg" alt="爱心" class="heart-icon">
+        <h2>!!!喜欢你!! (>u<)♡</h2>
+    </div>
+
+    <script>
+        let rejectCount = 0;
+        let acceptScale = 1;
+
+        // 定义6个“拒绝”状态的图片和文案
+        const rejectStates = [
+            { img: 'img/1.jpg', text: '不要' },
+            { img: 'img/2.jpg', text: '对不起，我知道错了' },
+            { img: 'img/3.jpg', text: '零花钱都给你' },
+            { img: 'img/4.jpg', text: '欲擒故纵，我懂' },
+            { img: 'img/5.jpg', text: '能不能别不理我' },
+            { img: 'img/6.jpg', text: '你就那么不想和我和好吗' }
+        ];
+
+        function handleResponse(isAccept) {
+            const heartIcon = document.getElementById('heartIcon');
+            const rejectBtn = document.getElementById('rejectBtn');
+            const acceptBtn = document.querySelector('.accept-btn');
+            const mainPage = document.getElementById('mainPage');
+            const finalPage = document.getElementById('finalPage');
+
+            if (!isAccept) {
+                // 拒绝：切换到下一个状态
+                rejectCount = Math.min(rejectCount + 1, rejectStates.length - 1);
+                const currentState = rejectStates[rejectCount];
+                
+                heartIcon.src = currentState.img;
+                rejectBtn.textContent = currentState.text;
+                acceptScale *= 1.2;
+                acceptBtn.style.transform = `scale(${acceptScale})`;
+                rejectBtn.classList.add('text-red');
+                
+                setTimeout(() => {
+                    rejectBtn.classList.remove('text-red');
+                }, 1000);
+
+                // 最后一次拒绝后重置
+                if (rejectCount === rejectStates.length - 1) {
+                    setTimeout(() => {
+                        alert('你就那么不想和我和好吗');
+                        rejectCount = 0;
+                        acceptScale = 1;
+                        acceptBtn.style.transform = 'scale(1)';
+                        heartIcon.src = rejectStates[0].img;
+                        rejectBtn.textContent = rejectStates[0].text;
+                    }, 1000);
+                }
+            } else {
+                // 接受：跳转到最终页
+                mainPage.style.display = 'none';
+                finalPage.style.display = 'block';
+                setTimeout(() => {
+                    alert('太好了！我们永远在一起吧！💖');
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>
